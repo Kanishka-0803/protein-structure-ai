@@ -17,7 +17,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
 import LogoutIcon from "@mui/icons-material/Logout";
 import ClearIcon from "@mui/icons-material/Clear";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/Clear";
 import { authAPI, projectAPI, predictionAPI } from "./services/api";
 import ProteinViewer3D from "./components/ProteinViewer3D";
 
@@ -355,7 +355,7 @@ export default function App() {
           </Toolbar>
         </AppBar>
 
-        <Container component="main" maxWidth="xl" sx={{ py: 3.5 }}>
+        <Container component="main" maxWidth="xl" sx={{ py: 3 }}>
           {mainTab === 2 && user.role === "admin" ? (
             <Paper sx={{ p: 3.5 }}>
               <Typography variant="h6" mb={0.5}>
@@ -536,7 +536,7 @@ export default function App() {
                             predictionId={slot.pred.id}
                             residues={slotRes.residues}
                             structureSource={slotRes.structure_source || "esmfold"}
-                            height={320}
+                            height={300}
                           />
                           <Table size="small" sx={{ mt: 2 }} aria-label={`${slot.label} biophysical summary`}>
                             <TableBody>
@@ -599,7 +599,7 @@ export default function App() {
               </Box>
             </Paper>
           ) : (
-            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "310px 1fr" }, gap: 3, alignItems: "start" }}>
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "300px 1fr" }, gap: 2.5, alignItems: "start" }}>
               {/* Left Sidebar */}
               <Stack component="aside" aria-label="Projects and prediction history" spacing={2.5}>
                 <Paper sx={{ p: 2.5 }}>
@@ -753,9 +753,9 @@ export default function App() {
               </Stack>
 
               {/* Right Main Workspace */}
-              <Stack spacing={3} sx={{ minWidth: 0 }}>
-                <Paper sx={{ p: 3 }}>
-                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={0.5}>
+              <Stack spacing={2.5} sx={{ minWidth: 0 }}>
+                <Paper sx={{ p: 2.5 }}>
+                  <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 0.5 }}>
                     <Typography variant="subtitle1">
                       Sequence & Structure Input
                     </Typography>
@@ -774,8 +774,8 @@ export default function App() {
                         Clear Input
                       </Button>
                     )}
-                  </Stack>
-                  <Typography variant="body2" color="text.secondary" mb={2}>
+                  </Box>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
                     Paste one or more FASTA sequences (5–400 aa), or upload a .FASTA / .PDB / .CIF file for 3D folding and property inference.
                   </Typography>
                   {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
@@ -785,6 +785,7 @@ export default function App() {
                     rows={3}
                     fullWidth
                     label="FASTA Sequence Input"
+                    InputLabelProps={{ shrink: true }}
                     value={sequenceText}
                     onChange={(e) => setSequenceText(e.target.value)}
                     placeholder=">Protein_Target_Name&#10;FVNQHLCGSHLVEALYLVCGERGFFYTPKT"
@@ -831,7 +832,7 @@ export default function App() {
                 </Paper>
 
                 {activePred && (
-                  <Paper sx={{ p: 3 }}>
+                  <Paper sx={{ p: 2.5 }}>
                     <Box
                       sx={{
                         display: "flex",
@@ -839,7 +840,7 @@ export default function App() {
                         alignItems: "flex-start",
                         flexWrap: "wrap",
                         gap: 2,
-                        mb: 3,
+                        mb: 2.5,
                       }}
                     >
                       <Box sx={{ flex: 1, minWidth: 240 }}>
@@ -883,12 +884,12 @@ export default function App() {
                         )}
 
                         {/* 3D Structure & Biophysical Summary Grid */}
-                        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "1.2fr 1fr" }, gap: 3, mb: 3 }}>
+                        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "1.15fr 1fr" }, gap: 2.5, mb: 3 }}>
                           <ProteinViewer3D
                             predictionId={activePred.id}
                             residues={resJson.residues}
                             structureSource={resJson.structure_source || "esmfold"}
-                            height={400}
+                            height={360}
                           />
 
                           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2, alignContent: "start", minWidth: 0 }}>
