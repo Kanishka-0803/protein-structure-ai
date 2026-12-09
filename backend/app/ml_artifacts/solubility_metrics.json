@@ -1,0 +1,8 @@
+{
+  "dataset": "eSOL (Niwa et al., 2009) - E. coli K-12 (5-400 aa)",
+  "n_train": 1604,
+  "n_test": 401,
+  "spearman": 0.6915,
+  "pearson": 0.6807,
+  "embedding_model": "facebook/esm2_t6_8M_UR50D"
+}

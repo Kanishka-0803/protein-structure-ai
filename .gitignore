@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.db.bak
+backend/storage/*
+!backend/storage/.gitkeep
+node_modules/
+frontend/dist/
+.vite/
+.env
+.vscode/
+.idea/
+*.log

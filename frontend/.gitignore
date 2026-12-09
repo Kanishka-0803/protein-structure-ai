@@ -1,0 +1,26 @@
+@'
+# Python & Virtual Environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local SQLite Databases & User Storage
+*.db
+*.db.bak
+backend/storage/*
+!backend/storage/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+*.log
+'@ | Set-Content -Path .gitignore -Encoding UTF8
